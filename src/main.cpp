@@ -1,8 +1,16 @@
 
 #include "lexer/lexer.hpp"
 #include "parser/parser.hpp"
+#include "ast/ast_printer.hpp"
+#include "ir/ir_printer.hpp"
+#include "ir/ir_generator.hpp"
+#include "semantic/semantic_analyzer.hpp"
+#include "ir/ir_verifier.hpp"
+#include "ir/ir_optimizer.hpp"
+#include "codegen/js_generator.hpp"
 
 #include <iostream>
+#include <utility>
 #include <string>
 
 int main() {
@@ -72,10 +80,50 @@ int main() {
     }
 
     std::cout << "\nParsing successful.\n";
-    std::cout
-        << "Top-level AST statements: "
-        << program.statements.size()
-        << '\n';
+    
+    // ASTPrinter printer;
+    
+    SemanticAnalyzer semanticAnalyzer;
+    semanticAnalyzer.analyze(program);
+
+    if (!semanticAnalyzer.getErrors().empty()) {
+        std::cerr << "\nSemantic errors:\n";
+
+        for (const auto& error : semanticAnalyzer.getErrors()) {
+            std::cerr
+                << "[Line " << error.location.line
+                << ", Column " << error.location.column << "] "
+                << error.message << '\n';
+        }
+
+        return 1;
+    }
+
+    std::cout << "Semantic analysis successful.\n";
+
+    // IRGenerator irGenerator;
+    // IRProgram irProgram = irGenerator.generate(program);
+
+    // IROptimizer optimizer;
+    // optimizer.optimize(irProgram);
+
+    // IRVerifier irVerifier;
+
+    // if (!irVerifier.verify(irProgram, std::cout)) {
+    //     return 1;
+    // }
+
+    // std::cout << "\nGenerated IR:\n";
+
+    // IRPrinter irPrinter;
+    // irPrinter.print(irProgram, std::cout);
+
+    JSGenerator jsGenerator;
+
+    std::string javascript = jsGenerator.generate(program);
+
+    std::cout << "\nGenerated JavaScript:\n";
+    std::cout << javascript;
 
     return 0;
 }

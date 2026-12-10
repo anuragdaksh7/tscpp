@@ -17,6 +17,13 @@ add_executable(tscpp
     src/parser/parser.cpp
     src/semantic/type_checker.cpp
     src/codegen/javascript.cpp
+    src/ast/ast_printer.cpp
+    src/semantic/semantic_analyzer.cpp
+    src/ir/ir_printer.cpp
+    src/ir/ir_generator.cpp
+    src/ir/ir_verifier.cpp
+    src/ir/ir_optimizer.cpp
+    src/codegen/js_generator.cpp
 )
 
 target_include_directories(tscpp PRIVATE
