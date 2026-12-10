@@ -40,3 +40,16 @@ else()
     )
 endif()
 
+
+add_executable(tscpp_bench EXCLUDE_FROM_ALL
+    bench/bench.cpp
+
+    src/lexer/lexer.cpp
+    src/parser/parser.cpp
+    src/semantic/semantic_analyzer.cpp
+    src/codegen/js_generator.cpp
+)
+
+target_include_directories(tscpp_bench PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
